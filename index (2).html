@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Richa Chawla – Digital Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Cinzel:wght@500;600&family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-ink: #050816;
+      --bg-charcoal: #05050b;
+      --bg-plum: #3a1535;
+      --bg-plum-deep: #1c0b1a;
+      --beige: #f5e9dd;
+      --muted-beige: #c8b6a6;
+      --gold-soft: #f4d58d;
+      --gold-strong: #d4af37;
+      --gold-soft-trans: rgba(244, 213, 141, 0.2);
+      --glass-dark: rgba(10, 10, 20, 0.78);
+      --glass-light: rgba(255, 255, 255, 0.03);
+      --border-soft: rgba(244, 213, 141, 0.25);
+      --error: #f97373;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(circle at 0% 0%, #3b1734 0, transparent 45%),
+        radial-gradient(circle at 100% 0%, #25163c 0, transparent 45%),
+        radial-gradient(circle at 0% 100%, #120b1f 0, transparent 45%),
+        radial-gradient(circle at 100% 100%, #050510 0, #05050b 55%);
+      color: var(--beige);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(244, 213, 141, 0.14) 0, transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(244, 213, 141, 0.12) 0, transparent 40%),
+        radial-gradient(circle at 20% 90%, rgba(244, 213, 141, 0.1) 0, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(244, 213, 141, 0.14) 0, transparent 50%);
+      mix-blend-mode: screen;
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    body::after {
+      /* Tiny glitter layer */
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(244, 213, 141, 0.6) 1px, transparent 1px),
+        radial-gradient(circle, rgba(244, 213, 141, 0.4) 1px, transparent 1px);
+      background-size: 3px 3px, 5px 5px;
+      background-position: 0 0, 1px 1px;
+      opacity: 0.12;
+      mix-blend-mode: screen;
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05050b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--gold-soft), var(--bg-plum));
+      border-radius: 999px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      width: min(1120px, 100% - 2rem);
+      margin: 1.25rem auto 0;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, rgba(244, 213, 141, 0.2), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(58, 21, 53, 0.55), transparent 55%),
+                  linear-gradient(135deg, rgba(5, 5, 15, 0.94), rgba(14, 8, 25, 0.92));
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(244, 213, 141, 0.25);
+      backdrop-filter: blur(22px) saturate(150%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-initial {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 213, 141, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 0%, rgba(244, 213, 141, 0.4), transparent 50%),
+                  radial-gradient(circle at 70% 100%, rgba(58, 21, 53, 0.9), transparent 50%);
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.09em;
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+    }
+
+    .nav-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .nav-tagline {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted-beige);
+      max-width: 340px;
+      line-height: 1.5;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(244, 213, 141, 0.26);
+      box-shadow: 0 0 0 rgba(244, 213, 141, 0.4);
+      transition: box-shadow 0.25s ease, transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
+      overflow: hidden;
+    }
+
+    .nav-link span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-link::before {
+      content: "";
+      position: absolute;
+      inset: -120%;
+      background: radial-gradient(circle at 0% 0%, rgba(244, 213, 141, 0.5) 0, transparent 45%);
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      transform: translate3d(-20%, -20%, 0);
+    }
+
+    .nav-link:hover {
+      transform: translateY(-1px);
+      border-color: rgba(244, 213, 141, 0.7);
+      background: linear-gradient(135deg, rgba(244, 213, 141, 0.1), rgba(58, 21, 53, 0.8));
+      box-shadow:
+        0 0 22px rgba(244, 213, 141, 0.65),
+        0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    .nav-link:hover::before {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .nav-link.active {
+      border-color: rgba(244, 213, 141, 0.9);
+      box-shadow:
+        0 0 28px rgba(244, 213, 141, 0.8),
+        0 0 0 1px rgba(244, 213, 141, 0.45) inset;
+      background: linear-gradient(135deg, rgba(244, 213, 141, 0.18), rgba(58, 21, 53, 0.85));
+    }
+
+    /* Layout */
+    .page {
+      width: min(1120px, 100% - 2rem);
+      margin: 0 auto;
+      padding-top: 88px;
+    }
+
+    section {
+      padding: 4.5rem 0 4.25rem;
+    }
+
+    #home {
+      min-height: calc(100vh - 88px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .hero-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 4.4vw, 3.8rem);
+      line-height: 1.02;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-heading span {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.32em;
+      color: var(--muted-beige);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      font-family: 'Cinzel', serif;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      color: var(--gold-soft);
+    }
+
+    .hero-text {
+      font-size: 0.96rem;
+      max-width: 480px;
+      color: var(--muted-beige);
+      line-height: 1.7;
+    }
+
+    .hero-text strong {
+      color: var(--beige);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    .btn {
+      --btn-bg: linear-gradient(135deg, rgba(244, 213, 141, 0.65), rgba(212, 175, 55, 0.95));
+      --btn-border: rgba(244, 213, 141, 0.85);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--btn-border);
+      background: var(--btn-bg);
+      color: #05050b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-secondary {
+      --btn-bg: linear-gradient(135deg, rgba(5, 5, 15, 0.95), rgba(29, 18, 46, 0.95));
+      --btn-border: rgba(244, 213, 141, 0.5);
+      color: var(--beige);
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: -120%;
+      background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.8), transparent 45%);
+      opacity: 0;
+      transform: translate3d(-20%, -20%, 0);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.95),
+        0 0 25px rgba(244, 213, 141, 0.85);
+      filter: brightness(1.03);
+    }
+
+    .btn:hover::before {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .hero-panel {
+      border-radius: 1.75rem;
+      padding: 1.1px;
+      background: linear-gradient(135deg, rgba(244, 213, 141, 0.4), rgba(58, 21, 53, 0.9));
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.9),
+        0 0 40px rgba(244, 213, 141, 0.35);
+    }
+
+    .hero-panel-inner {
+      height: 100%;
+      border-radius: 1.65rem;
+      background: radial-gradient(circle at 0 0, rgba(244, 213, 141, 0.12), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(5, 5, 15, 0.92), rgba(10, 5, 24, 0.98));
+      padding: 1.6rem 1.7rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(26px) saturate(160%);
+    }
+
+    .hero-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--muted-beige);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .badge {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 213, 141, 0.4);
+      background: linear-gradient(135deg, rgba(5, 5, 15, 0.9), rgba(42, 17, 51, 0.95));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.8);
+      white-space: nowrap;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      border-radius: 1rem;
+      padding: 0.75rem 0.9rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(244, 213, 141, 0.25);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.78);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      color: var(--muted-beige);
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .stat-label {
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      font-size: 0.66rem;
+      color: rgba(244, 213, 141, 0.75);
+    }
+
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      color: var(--beige);
+    }
+
+    .hero-footer-note {
+      font-size: 0.7rem;
+      color: var(--muted-beige);
+      opacity: 0.9;
+      max-width: 260px;
+      line-height: 1.5;
+    }
+
+    /* Section headings */
+    .section-header {
+      margin-bottom: 2.4rem;
+      max-width: 620px;
+    }
+
+    .section-kicker {
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: rgba(244, 213, 141, 0.75);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.05rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.96rem;
+      color: var(--muted-beige);
+      line-height: 1.7;
+    }
+
+    /* About */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      gap: 2.1rem;
+      align-items: flex-start;
+    }
+
+    .about-card {
+      border-radius: 1.8rem;
+      padding: 1.5rem 1.6rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(244, 213, 141, 0.26);
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(244, 213, 141, 0.3);
+      backdrop-filter: blur(24px) saturate(150%);
+    }
+
+    .about-body {
+      font-size: 0.96rem;
+      color: var(--muted-beige);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-body strong {
+      color: var(--beige);
+      font-weight: 500;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .about-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 213, 141, 0.3);
+      background: linear-gradient(135deg, rgba(5, 5, 15, 0.98), rgba(42, 17, 51, 0.95));
+      color: var(--beige);
+      white-space: nowrap;
+    }
+
+    .about-pillar-card {
+      border-radius: 1.6rem;
+      padding: 1.2rem 1.3rem;
+      background: linear-gradient(135deg, rgba(5, 5, 15, 0.97), rgba(42, 17, 51, 0.95));
+      border: 1px solid rgba(244, 213, 141, 0.3);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.9);
+    }
+
+    .about-pillars-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      color: var(--gold-soft);
+    }
+
+    .pillar-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .pillar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .pillar-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--beige);
+    }
+
+    .pillar-desc {
+      font-size: 0.8rem;
+      color: var(--muted-beige);
+      line-height: 1.6;
+    }
+
+    /* Projects */
+    #projects {
+      position: relative;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .project-card {
+      border-radius: 1.4rem;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(244, 213, 141, 0.4), rgba(58, 21, 53, 0.9));
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.95),
+        0 0 30px rgba(244, 213, 141, 0.4);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card-inner {
+      border-radius: 1.3rem;
+      background: radial-gradient(circle at 0 0, rgba(244, 213, 141, 0.12), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(5, 5, 15, 0.96), rgba(10, 5, 24, 0.98));
+      padding: 1.2rem 1.2rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .project-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.19em;
+      color: rgba(244, 213, 141, 0.92);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    .project-desc {
+      font-size: 0.8rem;
+      color: var(--muted-beige);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      color: rgba(244, 213, 141, 0.88);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .project-chip {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 213, 141, 0.55);
+      background: rgba(5, 5, 15, 0.85);
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 10% -10%, rgba(255, 255, 255, 0.4), transparent 55%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 26px 70px rgba(0, 0, 0, 0.98),
+        0 0 40px rgba(244, 213, 141, 0.7);
+    }
+
+    .project-card:hover::after {
+      opacity: 0.35;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 0 0, rgba(244, 213, 141, 0.1), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(244, 213, 141, 0.06), transparent 55%),
+                  rgba(2, 2, 8, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 60;
+      backdrop-filter: blur(20px) saturate(140%);
+    }
+
+    .modal-overlay.hidden {
+      display: none;
+    }
+
+    .modal {
+      width: min(880px, 100%);
+      max-height: min(640px, 100%);
+      border-radius: 1.9rem;
+      padding: 1.2px;
+      background: linear-gradient(135deg, rgba(244, 213, 141, 0.5), rgba(58, 21, 53, 0.9));
+      box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.98),
+        0 0 60px rgba(244, 213, 141, 0.5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-inner {
+      border-radius: 1.8rem;
+      background: radial-gradient(circle at 0 0, rgba(244, 213, 141, 0.16), transparent 55%),
+                  radial-gradient(circle at 100% 100%, rgba(5, 5, 15, 0.98), rgba(10, 5, 24, 0.98));
+      padding: 1.4rem 1.6rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      height: 100%;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .modal-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .modal-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(244, 213, 141, 0.85);
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .modal-tagline {
+      font-size: 0.78rem;
+      color: var(--muted-beige);
+      max-width: 360px;
+    }
+
+    .modal-body {
+      border-radius: 1.2rem;
+      background: rgba(7, 7, 18, 0.98);
+      border: 1px solid rgba(244, 213, 141, 0.2);
+      padding: 1rem 1.05rem;
+      flex: 1;
+      overflow: auto;
+      /* IMPORTANT: no blur on project UI itself */
+      backdrop-filter: none;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.4rem;
+      gap: 1rem;
+    }
+
+    .footer-note {
+      font-size: 0.72rem;
+      color: var(--muted-beige);
+      max-width: 260px;
+    }
+
+    .btn-back {
+      --btn-bg: linear-gradient(135deg, rgba(5, 5, 15, 0.96), rgba(42, 17, 51, 0.96));
+      --btn-border: rgba(244, 213, 141, 0.75);
+    }
+
+    /* Project UIs */
+    .project-ui {
+      display: none;
+    }
+
+    .project-ui.active {
+      display: block;
+    }
+
+    /* Tic Tac Toe */
+    .tictactoe {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .ttt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .ttt-cell {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(244, 213, 141, 0.6);
+      background: radial-gradient(circle at 30% 0%, rgba(244, 213, 141, 0.1), transparent 55%),
+                  rgba(11, 11, 26, 0.98);
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.9);
+      transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.2s ease;
+    }
+
+    .ttt-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.95);
+      background: radial-gradient(circle at 30% 0%, rgba(244, 213, 141, 0.18), transparent 55%),
+                  rgba(11, 11, 26, 0.98);
+    }
+
+    .ttt-info-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .ttt-status {
+      font-size: 0.9rem;
+      color: var(--beige);
+      margin-bottom: 0.75rem;
+    }
+
+    .ttt-desc {
+      font-size: 0.8rem;
+      color: var(--muted-beige);
+      line-height: 1.6;
+      margin-bottom: 0.9rem;
+    }
+
+    .mini-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 213, 141, 0.7);
+      background: linear-gradient(135deg, rgba(5, 5, 15, 0.98), rgba(42, 17, 51, 0.96));
+      color: var(--beige);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, rgba(244, 213, 141, 0.1), rgba(42, 17, 51, 0.96));
+      box-shadow:
+        0 12px 25px rgba(0, 0, 0, 0.95),
+        0 0 18px rgba(244, 213, 141, 0.7);
+    }
+
+    /* Calculator */
+    .calculator {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .calc-shell {
+      border-radius: 1.2rem;
+      padding: 0.9rem;
+      background: radial-gradient(circle at 0 0, rgba(244, 213, 141, 0.16), transparent 55%),
+                  rgba(7, 7, 18, 0.98);
+      border: 1px solid rgba(244, 213, 141, 0.35);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.95);
+    }
+
+    .calc-display {
+      border-radius: 0.9rem;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 0.7rem;
+      background: #05050b;
+      color: var(--gold-soft);
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem;
+      text-align: right;
+      min-height: 2.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      box-shadow:
+        inset 0 0 0 1px rgba(244, 213, 141, 0.3),
+        0 10px 20px rgba(0, 0, 0, 0.95);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .calc-btn {
+      border-radius: 0.8rem;
+      padding: 0.75rem 0.4rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: radial-gradient(circle at 30% 0, rgba(244, 213, 141, 0.15), transparent 55%),
+                  rgba(12, 12, 26, 0.98);
+      border: 1px solid rgba(244, 213, 141, 0.4);
+      color: var(--beige);
+      box-shadow: 0 10px 18px rgba(0, 0, 0, 0.9);
+      transition: transform 0.1s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .calc-btn.op {
+      background: linear-gradient(135deg, rgba(244, 213, 141, 0.4), rgba(212, 175, 55, 0.9));
+      color: #05050b;
+      border-color: rgba(244, 213, 141, 0.95);
+    }
+
+    .calc-btn.control {
+      background: rgba(35, 18, 55, 0.98);
+    }
+
+    .calc-btn.equal {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(244, 213, 141, 0.75), rgba(212, 175, 55, 1));
+      color: #05050b;
+      border-color: rgba(244, 213, 141, 1);
+      font-weight: 600;
+    }
+
+    .calc-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.96);
+      background: radial-gradient(circle at 30% 0, rgba(244, 213, 141, 0.22), transparent 55%),
+                  rgba(18, 16, 31, 0.98);
+    }
+
+    .calc-btn.op:hover,
+    .calc-btn.equal:hover {
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.98),
+        0 0 18px rgba(244, 213, 141, 0.85);
+    }
+
+    /* Random Quote */
+    .quote-generator {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .quote-box {
+      border-radius: 1.2rem;
+      padding: 1rem 1rem 0.9rem;
+      background: rgba(7, 7, 18, 0.98);
+      border: 1px solid rgba(244, 213, 141, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.95);
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .quote-text {
+      font-size: 0.95rem;
+      color: var(--beige);
+      line-height: 1.7;
+    }
+
+    .quote-author {
+      font-size: 0.8rem;
+      color: var(--muted-beige);
+      text-align: right;
+      font-style: italic;
+    }
+
+    /* To-Do List */
+    .todo {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .todo-shell {
+      border-radius: 1.2rem;
+      padding: 0.9rem 0.95rem 0.95rem;
+      background: rgba(7, 7, 18, 0.98);
+      border: 1px solid rgba(244, 213, 141, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.95);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .todo-input-row {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .field,
+    .field-textarea {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 213, 141, 0.4);
+      padding: 0.55rem 0.9rem;
+      background: rgba(7, 7, 18, 0.98);
+      color: var(--beige);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      outline: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.9);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .field-textarea {
+      border-radius: 1rem;
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .field::placeholder,
+    .field-textarea::placeholder {
+      color: rgba(200, 182, 166, 0.6);
+    }
+
+    .field:focus,
+    .field-textarea:focus {
+      border-color: rgba(244, 213, 141, 0.9);
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.95),
+        0 0 16px rgba(244, 213, 141, 0.7);
+      background: rgba(7, 7, 18, 0.98);
+    }
+
+    .todo-list {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      max-height: 170px;
+      overflow: auto;
+      padding-right: 0.2rem;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.7rem;
+      border-radius: 0.75rem;
+      background: rgba(12, 12, 25, 0.98);
+      border: 1px solid rgba(244, 213, 141, 0.28);
+      font-size: 0.8rem;
+    }
+
+    .todo-item.completed {
+      opacity: 0.7;
+      text-decoration: line-through;
+    }
+
+    .todo-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(244, 213, 141, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .todo-delete {
+      margin-left: auto;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-family: 'Montserrat', sans-serif;
+      color: rgba(244, 213, 141, 0.85);
+      cursor: pointer;
+    }
+
+    /* Toggle */
+    .toggle-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .toggle-shell {
+      border-radius: 1.4rem;
+      padding: 1rem 1.1rem;
+      background: rgba(7, 7, 18, 0.98);
+      border: 1px solid rgba(244, 213, 141, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 74px;
+      height: 34px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, rgba(244, 213, 141, 0.35), transparent 55%),
+                  rgba(18, 16, 31, 0.98);
+      border: 1px solid rgba(244, 213, 141, 0.7);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.95),
+        0 0 18px rgba(244, 213, 141, 0.5);
+      cursor: pointer;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+    }
+
+    .toggle-knob {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(244, 213, 141, 0.95), rgba(212, 175, 55, 1));
+      box-shadow:
+        0 10px 18px rgba(0, 0, 0, 0.9),
+        0 0 16px rgba(244, 213, 141, 0.9);
+      transform: translateX(0);
+      transition: transform 0.22s ease;
+    }
+
+    .toggle-switch.active .toggle-knob {
+      transform: translateX(38px);
+    }
+
+    .toggle-state {
+      font-size: 0.82rem;
+      color: var(--beige);
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* HymnCakes project specifics */
+    .hymn-link {
+      font-size: 0.82rem;
+      color: var(--gold-soft);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    /* Contact */
+    #contact .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      border-radius: 1.8rem;
+      padding: 1.5rem 1.6rem;
+      background: linear-gradient(135deg, rgba(5, 5, 15, 0.98), rgba(42, 17, 51, 0.97));
+      border: 1px solid rgba(244, 213, 141, 0.32);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.98);
+    }
+
+    .contact-detail {
+      font-size: 0.9rem;
+      color: var(--muted-beige);
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-detail strong {
+      font-family: 'Cinzel', serif;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.72rem;
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--gold-soft);
+    }
+
+    .contact-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .contact-form-card {
+      border-radius: 1.8rem;
+      padding: 1.4rem 1.5rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(244, 213, 141, 0.26);
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.98);
+      backdrop-filter: blur(24px) saturate(150%);
+    }
+
+    .form-row {
+      margin-bottom: 0.75rem;
+    }
+
+    .form-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-family: 'Montserrat', sans-serif;
+      color: rgba(244, 213, 141, 0.8);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .footer-meta {
+      font-size: 0.7rem;
+      color: rgba(200, 182, 166, 0.7);
+      margin-top: 0.8rem;
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0, var(--gold-soft) 40%, rgba(244, 213, 141, 0) 70%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+      animation: sparkle 800ms ease-out forwards;
+      z-index: 80;
+    }
+
+    @keyframes sparkle {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.4);
+      }
+      40% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--dx), var(--dy), 0) scale(1.2);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .navbar {
+        flex-wrap: wrap;
+        row-gap: 0.7rem;
+        align-items: flex-start;
+      }
+      .nav-tagline {
+        display: none;
+      }
+      #home {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 3.6rem;
+      }
+      .hero-panel {
+        order: -1;
+      }
+      .hero-panel-inner {
+        min-height: 260px;
+      }
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #about .about-grid,
+      .contact-grid,
+      .tictactoe,
+      .calculator,
+      .quote-generator,
+      .todo,
+      .toggle-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding-inline: 1rem;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .page {
+        width: min(100% - 1.5rem, 880px);
+      }
+      section {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+      }
+      .modal {
+        max-height: calc(100% - 1rem);
+      }
+      .modal-inner {
+        padding: 1.1rem 1rem 1rem;
+      }
+      .hero-actions {
+        gap: 0.6rem;
+      }
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="nav-initial" data-sparkle>
+        R
+      </div>
+      <div class="nav-title">
+        <div class="nav-name">Richa&nbsp;Chawla</div>
+        <div class="nav-tagline">
+          “I love turning ideas into designs and desserts.”
+        </div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#home" class="nav-link active" data-nav-link data-sparkle><span>Home</span></a>
+      <a href="#about" class="nav-link" data-nav-link data-sparkle><span>About Me</span></a>
+      <a href="#projects" class="nav-link" data-nav-link data-sparkle><span>Projects</span></a>
+      <a href="#contact" class="nav-link" data-nav-link data-sparkle><span>Contact</span></a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <!-- Home -->
+    <section id="home">
+      <div>
+        <h1 class="hero-heading">
+          <span>Portfolio of</span>
+          Richa&nbsp;Chawla
+        </h1>
+        <div class="hero-subtitle">
+          Student · Entrepreneur · Home Baker · Content Creator
+        </div>
+        <p class="hero-text">
+          I am a <strong> student </strong>, an entrepreneur behind
+          <strong>HymnCakes</strong>, and a creator who blends design, development,
+          branding and baking into one cohesive story. I love building experiences
+          that feel intentional, elevated and a little bit indulgent.
+        </p>
+        <div class="hero-actions">
+          <button class="btn" data-sparkle id="btnExploreProjects">
+            <span>Explore Projects</span>
+          </button>
+          <button class="btn btn-secondary" data-sparkle id="btnVisitHymn">
+            <span>Visit HymnCakes</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <div class="hero-panel-inner">
+          <div>
+            <div class="hero-label">Profile Snapshot</div>
+            <div class="hero-badges">
+              <div class="badge">HDWT · HIIT</div>
+              <div class="badge">HymnCakes · Home Bakery</div>
+              <div class="badge">Design &amp; Development</div>
+              <div class="badge">Branding &amp; Content</div>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <div class="stat-label">Entrepreneurial Focus</div>
+                <div class="stat-value">Digital &amp; Dessert Experiences</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Creative Strength</div>
+                <div class="stat-value">Bold, Premium Visual Identity</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Passions</div>
+                <div class="stat-value">Fashion · Design · Strategy</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Direction</div>
+                <div class="stat-value">Growth &amp; Innovation in Business</div>
+              </div>
+            </div>
+          </div>
+          <p class="hero-footer-note">
+            Every project in this portfolio is a small step towards building
+            brands and products that feel thoughtful, memorable and distinctly mine.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-header">
+        <p class="section-kicker">About</p>
+        <h2 class="section-title">richa</h2>
+        <p class="section-subtitle">
+          I balance structured learning with hands-on experimentation, using every
+          project as an opportunity to grow as a student, entrepreneur, home baker
+          and creator.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-card">
+          <p class="about-body">
+            I am currently pursuing <strong>HDWT at HIIT</strong>, where I’m sharpening my technical,
+            creative, and communication skills. Alongside my studies, I run <strong>HymnCakes</strong>,
+            my home bakery that lets me translate design thinking into real experiences people can taste.
+            I also create content and explore fashion as another way of expressing strong visual identity.
+          </p>
+          <p class="about-body">
+            My focus is on <strong>design, development and branding</strong>—crafting interfaces, visuals
+            and stories that feel premium and intentional. I’m building a career that connects digital
+            products, personal brand and business strategy, with clear goals around long-term
+            <strong>growth and innovation</strong>.
+          </p>
+          <div class="about-tags">
+            <span class="about-tag">Student · HDWT · HIIT</span>
+            <span class="about-tag">Entrepreneur · HymnCakes</span>
+            <span class="about-tag">Design &amp; Development</span>
+            <span class="about-tag">Branding &amp; Content</span>
+            <span class="about-tag">Fashion Enthusiast</span>
+          </div>
+        </article>
+
+        <aside class="about-pillar-card">
+          <h3 class="about-pillars-title">Working Principles</h3>
+          <div class="pillar-list">
+            <div class="pillar-item">
+              <div class="pillar-label">Intentional aesthetics</div>
+              <p class="pillar-desc">
+                Every layout, colour and interaction is chosen to feel bold, refined and on-brand,
+                whether it’s a digital interface or a dessert box.
+              </p>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-label">Entrepreneurial mindset</div>
+              <p class="pillar-desc">
+                I approach projects like products—thinking about experience, positioning and value,
+                not just visuals or functionality.
+              </p>
+            </div>
+            <div class="pillar-item">
+              <div class="pillar-label">Growth &amp; innovation</div>
+              <p class="pillar-desc">
+                I actively look for ways to refine my skills, experiment with new ideas and push my work
+                towards more polished, scalable and impactful outcomes.
+              </p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <p class="section-kicker">Showcase</p>
+        <h2 class="section-title">Interactive projects &amp; playful utilities</h2>
+        <p class="section-subtitle">
+          A curated set of experiments that blend UI, logic and experience—from
+          mini games and tools to a live bakery brand presence.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Tic Tac Toe -->
+        <article class="project-card" data-project="tictactoe" data-sparkle>
+          <div class="project-card-inner">
+            <div>
+              <div class="project-label">Mini Game</div>
+              <h3 class="project-title">Tic Tac Toe</h3>
+              <p class="project-desc">
+                A clean grid-based game with win and tie detection, designed for quick,
+                satisfying play with clear resets.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span class="project-chip">Logic &amp; UX</span>
+              <span>Open</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Calculator -->
+        <article class="project-card" data-project="calculator" data-sparkle>
+          <div class="project-card-inner">
+            <div>
+              <div class="project-label">Utility</div>
+              <h3 class="project-title">Luxury Calculator</h3>
+              <p class="project-desc">
+                A high-contrast calculator with clearly visible buttons supporting
+                +, −, × and ÷ for everyday use.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span class="project-chip">UI &amp; Clarity</span>
+              <span>Open</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Random Quote Generator -->
+        <article class="project-card" data-project="quotes" data-sparkle>
+          <div class="project-card-inner">
+            <div>
+              <div class="project-label">Micro Experience</div>
+              <h3 class="project-title">Random Quote Generator</h3>
+              <p class="project-desc">
+                A simple tool that surfaces motivating, reflective quotes at the tap
+                of a button.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span class="project-chip">Content Moments</span>
+              <span>Open</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- To-Do List -->
+        <article class="project-card" data-project="todo" data-sparkle>
+          <div class="project-card-inner">
+            <div>
+              <div class="project-label">Everyday Flow</div>
+              <h3 class="project-title">Aesthetic To-Do List</h3>
+              <p class="project-desc">
+                A minimal, localStorage-backed task list that keeps priorities
+                saved between sessions.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span class="project-chip">Focus &amp; Habit</span>
+              <span>Open</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Toggle Button -->
+        <article class="project-card" data-project="toggle" data-sparkle>
+          <div class="project-card-inner">
+            <div>
+              <div class="project-label">Interaction</div>
+              <h3 class="project-title">Animated Toggle Button</h3>
+              <p class="project-desc">
+                A smooth, tactile toggle built to highlight how small interactions
+                can feel premium.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span class="project-chip">Micro-interaction</span>
+              <span>Open</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- HymnCakes -->
+        <article class="project-card" data-project="hymn" data-sparkle>
+          <div class="project-card-inner">
+            <div>
+              <div class="project-label">Live Brand</div>
+              <h3 class="project-title">HymnCakes Website</h3>
+              <p class="project-desc">
+                The online home for my home bakery, bringing together visuals,
+                flavour and brand storytelling.
+              </p>
+            </div>
+            <div class="project-meta">
+              <span class="project-chip">Brand &amp; Web</span>
+              <span>Open</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <p class="section-kicker">Connect</p>
+        <h2 class="section-title">Let’s talk ideas, brands &amp; dessert</h2>
+        <p class="section-subtitle">
+          For collaborations, opportunities or questions, reach out directly via email,
+          Instagram or the contact form below.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <aside class="contact-card">
+          <div class="contact-detail">
+            <strong>Email</strong>
+            <a href="mailto:richaachawlaa@gmail.com" class="contact-link" data-sparkle>
+              richaachawlaa@gmail.com
+            </a>
+          </div>
+          <div class="contact-detail">
+            <strong>Instagram</strong>
+            <a href="https://www.instagram.com/hymncakes/" target="_blank" rel="noreferrer" class="contact-link" data-sparkle>
+              @hymncakes
+            </a>
+          </div>
+          <div class="contact-detail">
+            <strong>Focus</strong>
+            Design, development, branding, content and baking-led brand experiences.
+          </div>
+        </aside>
+
+        <article class="contact-form-card">
+          <form id="contactForm">
+            <div class="form-row">
+              <label class="form-label" for="name">Name</label>
+              <input type="text" id="name" class="field" placeholder="Your name" required />
+            </div>
+            <div class="form-row">
+              <label class="form-label" for="email">Email</label>
+              <input type="email" id="email" class="field" placeholder="your@email.com" required />
+            </div>
+            <div class="form-row">
+              <label class="form-label" for="message">Message</label>
+              <textarea id="message" class="field-textarea" rows="4" placeholder="Share your idea, project or question." required></textarea>
+            </div>
+            <button type="submit" class="btn" data-sparkle>
+              <span>Send Message</span>
+            </button>
+            <p class="footer-meta">
+              The form sends your details directly to me. I’ll review and respond as soon as I can.
+            </p>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Modal -->
+  <div id="projectModalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-inner">
+        <header class="modal-header">
+          <div class="modal-title-block">
+            <div class="modal-label" id="modalLabel">Project</div>
+            <h2 class="modal-title" id="modalTitle">Title</h2>
+            <p class="modal-tagline" id="modalTagline"></p>
+          </div>
+        </header>
+
+        <div class="modal-body">
+          <!-- Tic Tac Toe UI -->
+          <div class="project-ui" id="ui-tictactoe">
+            <div class="tictactoe">
+              <div>
+                <div class="ttt-grid">
+                  <button class="ttt-cell" data-ttt-index="0"></button>
+                  <button class="ttt-cell" data-ttt-index="1"></button>
+                  <button class="ttt-cell" data-ttt-index="2"></button>
+                  <button class="ttt-cell" data-ttt-index="3"></button>
+                  <button class="ttt-cell" data-ttt-index="4"></button>
+                  <button class="ttt-cell" data-ttt-index="5"></button>
+                  <button class="ttt-cell" data-ttt-index="6"></button>
+                  <button class="ttt-cell" data-ttt-index="7"></button>
+                  <button class="ttt-cell" data-ttt-index="8"></button>
+                </div>
+              </div>
+              <div>
+                <div class="ttt-info-title">Game Details</div>
+                <p class="ttt-status" id="tttStatus">Player X starts the game.</p>
+                <p class="ttt-desc">
+                  Classic Tic Tac Toe with clear turn indication, win/tie detection and a quick reset.
+                  Use it as a small, playful break between deep work or design sessions.
+                </p>
+                <button class="mini-btn" id="tttReset" data-sparkle>
+                  <span>Reset Board</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calculator UI -->
+          <div class="project-ui" id="ui-calculator">
+            <div class="calculator">
+              <div class="calc-shell">
+                <div class="calc-display" id="calcDisplay">0</div>
+                <div class="calc-grid">
+                  <button class="calc-btn control" data-calc="clear">C</button>
+                  <button class="calc-btn control" data-calc="back">⌫</button>
+                  <button class="calc-btn control" data-calc="sign">±</button>
+                  <button class="calc-btn op" data-calc="÷">÷</button>
+
+                  <button class="calc-btn" data-calc="7">7</button>
+                  <button class="calc-btn" data-calc="8">8</button>
+                  <button class="calc-btn" data-calc="9">9</button>
+                  <button class="calc-btn op" data-calc="×">×</button>
+
+                  <button class="calc-btn" data-calc="4">4</button>
+                  <button class="calc-btn" data-calc="5">5</button>
+                  <button class="calc-btn" data-calc="6">6</button>
+                  <button class="calc-btn op" data-calc="-">−</button>
+
+                  <button class="calc-btn" data-calc="1">1</button>
+                  <button class="calc-btn" data-calc="2">2</button>
+                  <button class="calc-btn" data-calc="3">3</button>
+                  <button class="calc-btn op" data-calc="+">+</button>
+
+                  <button class="calc-btn" data-calc="0">0</button>
+                  <button class="calc-btn" data-calc=".">.</button>
+                  <button class="calc-btn equal" data-calc="=">=</button>
+                </div>
+              </div>
+              <div>
+                <div class="ttt-info-title">Design Notes</div>
+                <p class="ttt-desc">
+                  The calculator is intentionally high-contrast with clearly defined buttons.
+                  It supports addition, subtraction, multiplication and division, alongside clear,
+                  backspace, sign toggle and decimal handling.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Random Quote Generator UI -->
+          <div class="project-ui" id="ui-quotes">
+            <div class="quote-generator">
+              <div class="quote-box">
+                <div>
+                  <p class="quote-text" id="quoteText">
+                    Click the button to generate a quote that matches your current creative mood.
+                  </p>
+                  <p class="quote-author" id="quoteAuthor"></p>
+                </div>
+                <button class="mini-btn" id="quoteBtn" data-sparkle>
+                  <span>New Quote</span>
+                </button>
+              </div>
+              <div>
+                <div class="ttt-info-title">Why this exists</div>
+                <p class="ttt-desc">
+                  I like having small moments of reflection between tasks. This generator is a simple,
+                  intentional break: one click, one line of perspective, then back to work.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- To-Do List UI -->
+          <div class="project-ui" id="ui-todo">
+            <div class="todo">
+              <div class="todo-shell">
+                <div class="todo-input-row">
+                  <input type="text" id="todoInput" class="field" placeholder="Add a task worth your time" />
+                  <button class="mini-btn" id="todoAddBtn" data-sparkle>
+                    <span>Add</span>
+                  </button>
+                </div>
+                <ul class="todo-list" id="todoList"></ul>
+              </div>
+              <div>
+                <div class="ttt-info-title">Aesthetic, but practical</div>
+                <p class="ttt-desc">
+                  This to-do list is designed to feel calm and premium while doing something genuinely useful:
+                  it saves tasks in <strong>localStorage</strong> so your list is still there when you come back.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Toggle UI -->
+          <div class="project-ui" id="ui-toggle">
+            <div class="toggle-wrap">
+              <div class="toggle-shell">
+                <div class="toggle-switch" id="toggleSwitch" data-sparkle>
+                  <div class="toggle-knob"></div>
+                </div>
+                <div class="toggle-state" id="toggleState">
+                  Toggle is currently <strong>Off</strong>.
+                </div>
+              </div>
+              <div>
+                <div class="ttt-info-title">Micro-interaction focus</div>
+                <p class="ttt-desc">
+                  Small details like easing, glow and direction matter. This toggle is a mini study
+                  in how an everyday control can feel deliberate and luxurious instead of generic.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- HymnCakes UI -->
+          <div class="project-ui" id="ui-hymn">
+            <div class="todo">
+              <div>
+                <div class="ttt-info-title">HymnCakes</div>
+                <p class="ttt-desc">
+                  HymnCakes is my home bakery brand—a space where visuals, flavours and storytelling come together.
+                  The website showcases curated menus, seasonal drops and a visual identity that reflects how
+                  I see dessert: warm, luxe and memorable.
+                </p>
+                <p class="ttt-desc">
+                  Explore the live site here:
+                  <a href="https://hymncakes.shop" target="_blank" rel="noreferrer" class="hymn-link">
+                    hymncakes.shop
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="modal-footer">
+          <p class="footer-note">
+            Each project opens in a focused, full-screen space so you can explore the interaction
+            without distractions.
+          </p>
+          <button class="btn btn-secondary btn-back" id="btnBackProjects" data-sparkle>
+            <span>Back to Projects</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const navLinks = document.querySelectorAll('[data-nav-link]');
+      const sections = document.querySelectorAll('section[id]');
+      const exploreBtn = document.getElementById('btnExploreProjects');
+      const visitHymnBtn = document.getElementById('btnVisitHymn');
+      const modalOverlay = document.getElementById('projectModalOverlay');
+      const modalLabel = document.getElementById('modalLabel');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalTagline = document.getElementById('modalTagline');
+      const backBtn = document.getElementById('btnBackProjects');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      const projectMeta = {
+        tictactoe: {
+          label: 'Mini Game',
+          title: 'Tic Tac Toe',
+          tagline: 'Win, tie detection and fast resets in a clean 3×3 grid.'
+        },
+        calculator: {
+          label: 'Utility',
+          title: 'Luxury Calculator',
+          tagline: 'Clear buttons and precise operations wrapped in a dark, polished shell.'
+        },
+        quotes: {
+          label: 'Micro Experience',
+          title: 'Random Quote Generator',
+          tagline: 'Short bursts of words to keep momentum and perspective.'
+        },
+        todo: {
+          label: 'Everyday Flow',
+          title: 'Aesthetic To-Do List',
+          tagline: 'A list designed to look as good as it is useful—with localStorage built in.'
+        },
+        toggle: {
+          label: 'Interaction',
+          title: 'Animated Toggle Button',
+          tagline: 'A small control with a big focus on motion, glow and feedback.'
+        },
+        hymn: {
+          label: 'Live Brand',
+          title: 'HymnCakes Website',
+          tagline: 'A digital home for my home bakery, connecting brand and experience.'
+        }
+      };
+
+      /* Smooth scroll for nav links */
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href').slice(1);
+          const target = document.getElementById(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      /* Hero buttons */
+      if (exploreBtn) {
+        exploreBtn.addEventListener('click', () => {
+          const target = document.getElementById('projects');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+
+      if (visitHymnBtn) {
+        visitHymnBtn.addEventListener('click', () => {
+          window.open('https://hymncakes.shop', '_blank', 'noopener');
+        });
+      }
+
+      /* Active nav state on scroll */
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            navLinks.forEach(link => {
+              const linkId = link.getAttribute('href').slice(1);
+              if (linkId === id) {
+                link.classList.add('active');
+              } else {
+                link.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
+
+      sections.forEach(section => observer.observe(section));
+
+      /* Sparkle burst */
+      function createSparkleBurst(x, y) {
+        const count = 12;
+        for (let i = 0; i < count; i++) {
+          const spark = document.createElement('span');
+          spark.className = 'sparkle';
+          const angle = (Math.PI * 2 * i) / count;
+          const distance = 40 + Math.random() * 20;
+          const dx = Math.cos(angle) * distance;
+          const dy = Math.sin(angle) * distance;
+          spark.style.left = x + 'px';
+          spark.style.top = y + 'px';
+          spark.style.setProperty('--dx', dx + 'px');
+          spark.style.setProperty('--dy', dy + 'px');
+          document.body.appendChild(spark);
+          setTimeout(() => {
+            spark.remove();
+          }, 800);
+        }
+      }
+
+      document.addEventListener('click', (e) => {
+        const target = e.target.closest('[data-sparkle]');
+        if (target) {
+          createSparkleBurst(e.clientX, e.clientY);
+        }
+      });
+
+      /* Modal logic */
+      function openProjectModal(key) {
+        const meta = projectMeta[key];
+        if (!meta) return;
+
+        modalLabel.textContent = meta.label;
+        modalTitle.textContent = meta.title;
+        modalTagline.textContent = meta.tagline;
+
+        document.querySelectorAll('.project-ui').forEach(ui => {
+          ui.classList.remove('active');
+        });
+        const ui = document.getElementById('ui-' + key);
+        if (ui) ui.classList.add('active');
+
+        modalOverlay.classList.remove('hidden');
+      }
+
+      function closeProjectModal() {
+        modalOverlay.classList.add('hidden');
+      }
+
+      projectCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const projectKey = card.getAttribute('data-project');
+          openProjectModal(projectKey);
+        });
+      });
+
+      if (backBtn) {
+        backBtn.addEventListener('click', () => {
+          closeProjectModal();
+        });
+      }
+
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+          closeProjectModal();
+        }
+      });
+
+      /* Tic Tac Toe logic */
+      const tttCells = document.querySelectorAll('[data-ttt-index]');
+      const tttStatus = document.getElementById('tttStatus');
+      const tttReset = document.getElementById('tttReset');
+
+      let tttBoard = Array(9).fill('');
+      let tttCurrent = 'X';
+      let tttActive = true;
+
+      const winningCombos = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6]
+      ];
+
+      function tttUpdateStatus(message) {
+        if (tttStatus) {
+          tttStatus.textContent = message;
+        }
+      }
+
+      function tttCheckResult() {
+        for (const combo of winningCombos) {
+          const [a, b, c] = combo;
+          if (tttBoard[a] && tttBoard[a] === tttBoard[b] && tttBoard[a] === tttBoard[c]) {
+            tttActive = false;
+            tttUpdateStatus(`Player ${tttBoard[a]} wins!`);
+            return;
+          }
+        }
+        if (!tttBoard.includes('')) {
+          tttActive = false;
+          tttUpdateStatus('It’s a tie!');
+          return;
+        }
+        tttCurrent = tttCurrent === 'X' ? 'O' : 'X';
+        tttUpdateStatus(`Player ${tttCurrent}'s turn.`);
+      }
+
+      function tttHandleCellClick(e) {
+        if (!tttActive) return;
+        const cell = e.currentTarget;
+        const index = parseInt(cell.getAttribute('data-ttt-index'), 10);
+        if (tttBoard[index]) return;
+
+        tttBoard[index] = tttCurrent;
+        cell.textContent = tttCurrent;
+        tttCheckResult();
+      }
+
+      function tttResetGame() {
+        tttBoard = Array(9).fill('');
+        tttCurrent = 'X';
+        tttActive = true;
+        tttCells.forEach(cell => {
+          cell.textContent = '';
+        });
+        tttUpdateStatus('Player X starts the game.');
+      }
+
+      tttCells.forEach(cell => {
+        cell.addEventListener('click', tttHandleCellClick);
+      });
+
+      if (tttReset) {
+        tttReset.addEventListener('click', tttResetGame);
+      }
+
+      /* Calculator logic */
+      const calcDisplay = document.getElementById('calcDisplay');
+      const calcButtons = document.querySelectorAll('.calc-btn');
+
+      let calcCurrent = '0';
+      let calcStored = null;
+      let calcOp = null;
+      let calcJustEvaluated = false;
+
+      function updateCalcDisplay() {
+        if (calcDisplay) {
+          calcDisplay.textContent = calcCurrent;
+        }
+      }
+
+      function clearCalc() {
+        calcCurrent = '0';
+        calcStored = null;
+        calcOp = null;
+        calcJustEvaluated = false;
+        updateCalcDisplay();
+      }
+
+      function handleNumber(input) {
+        if (calcJustEvaluated) {
+          calcCurrent = input;
+          calcJustEvaluated = false;
+        } else {
+          if (calcCurrent === '0' && input !== '.') {
+            calcCurrent = input;
+          } else {
+            if (input === '.' && calcCurrent.includes('.')) return;
+            calcCurrent += input;
+          }
+        }
+        updateCalcDisplay();
+      }
+
+      function performOperation() {
+        if (calcStored === null || calcOp === null) {
+          calcStored = parseFloat(calcCurrent);
+          return;
+        }
+        const currentVal = parseFloat(calcCurrent);
+        let result = calcStored;
+        switch (calcOp) {
+          case '+':
+            result = calcStored + currentVal;
+            break;
+          case '-':
+            result = calcStored - currentVal;
+            break;
+          case '*':
+            result = calcStored * currentVal;
+            break;
+          case '/':
+            result = currentVal === 0 ? NaN : calcStored / currentVal;
+            break;
+        }
+        calcStored = result;
+        calcCurrent = isNaN(result) ? 'Error' : String(result);
+      }
+
+      function setOperator(op) {
+        if (!calcJustEvaluated) {
+          performOperation();
+        }
+        calcOp = op;
+        calcCurrent = '0';
+        calcJustEvaluated = false;
+        updateCalcDisplay();
+      }
+
+      calcButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.getAttribute('data-calc');
+          if (!val) return;
+
+          if (!isNaN(val) || val === '.') {
+            handleNumber(val);
+            return;
+          }
+
+          if (val === 'clear') {
+            clearCalc();
+            return;
+          }
+
+          if (val === 'back') {
+            if (calcJustEvaluated) {
+              return;
+            }
+            if (calcCurrent.length <= 1) {
+              calcCurrent = '0';
+            } else {
+              calcCurrent = calcCurrent.slice(0, -1);
+            }
+            updateCalcDisplay();
+            return;
+          }
+
+          if (val === 'sign') {
+            if (calcCurrent === '0') return;
+            if (calcCurrent.startsWith('-')) {
+              calcCurrent = calcCurrent.slice(1);
+            } else {
+              calcCurrent = '-' + calcCurrent;
+            }
+            updateCalcDisplay();
+            return;
+          }
+
+          if (val === '=') {
+            if (calcOp !== null) {
+              performOperation();
+              calcOp = null;
+              calcStored = null;
+              calcJustEvaluated = true;
+              updateCalcDisplay();
+            }
+            return;
+          }
+
+          if (['+', '-', '×', '÷'].includes(val)) {
+            const mapped = val === '×' ? '*' : val === '÷' ? '/' : val;
+            setOperator(mapped);
+          }
+        });
+      });
+
+      clearCalc();
+
+      /* Random Quote Generator */
+      const quotes = [
+        { text: 'Create the work you wish existed for you.', author: 'Unknown' },
+        { text: 'Luxury is in each detail.', author: 'Hubert de Givenchy' },
+        { text: 'Small, consistent steps compound into bold outcomes.', author: 'Unknown' },
+        { text: 'Design is intelligence made visible.', author: 'Alina Wheeler' },
+        { text: 'Your brand is a story unfolding across all customer touch points.', author: 'Jonah Sachs' },
+        { text: 'Start where you are. Use what you have. Do what you can.', author: 'Arthur Ashe' },
+        { text: 'Make it simple, but significant.', author: 'Don Draper' }
+      ];
+
+      const quoteText = document.getElementById('quoteText');
+      const quoteAuthor = document.getElementById('quoteAuthor');
+      const quoteBtn = document.getElementById('quoteBtn');
+
+      function showRandomQuote() {
+        const item = quotes[Math.floor(Math.random() * quotes.length)];
+        if (!item) return;
+        if (quoteText) quoteText.textContent = '“' + item.text + '”';
+        if (quoteAuthor) quoteAuthor.textContent = item.author ? '— ' + item.author : '';
+      }
+
+      if (quoteBtn) {
+        quoteBtn.addEventListener('click', showRandomQuote);
+      }
+
+      /* To-Do List with localStorage */
+      const todoInput = document.getElementById('todoInput');
+      const todoAddBtn = document.getElementById('todoAddBtn');
+      const todoList = document.getElementById('todoList');
+      const TODO_KEY = 'richa_portfolio_todo';
+
+      function loadTodos() {
+        try {
+          const stored = localStorage.getItem(TODO_KEY);
+          if (!stored) return [];
+          const parsed = JSON.parse(stored);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveTodos(items) {
+        try {
+          localStorage.setItem(TODO_KEY, JSON.stringify(items));
+        } catch (e) {
+          // silently ignore
+        }
+      }
+
+      function renderTodos() {
+        const items = loadTodos();
+        if (!todoList) return;
+        todoList.innerHTML = '';
+        items.forEach((item, index) => {
+          const li = document.createElement('li');
+          li.className = 'todo-item' + (item.completed ? ' completed' : '');
+          const check = document.createElement('div');
+          check.className = 'todo-check';
+          check.textContent = item.completed ? '✓' : '';
+          check.addEventListener('click', () => {
+            const updated = loadTodos();
+            if (!updated[index]) return;
+            updated[index].completed = !updated[index].completed;
+            saveTodos(updated);
+            renderTodos();
+          });
+          const text = document.createElement('span');
+          text.textContent = item.text;
+          const del = document.createElement('span');
+          del.className = 'todo-delete';
+          del.textContent = 'Remove';
+          del.addEventListener('click', () => {
+            const updated = loadTodos();
+            updated.splice(index, 1);
+            saveTodos(updated);
+            renderTodos();
+          });
+
+          li.appendChild(check);
+          li.appendChild(text);
+          li.appendChild(del);
+          todoList.appendChild(li);
+        });
+      }
+
+      function addTodo() {
+        if (!todoInput) return;
+        const value = todoInput.value.trim();
+        if (!value) return;
+        const items = loadTodos();
+        items.unshift({ text: value, completed: false });
+        saveTodos(items);
+        todoInput.value = '';
+        renderTodos();
+      }
+
+      if (todoAddBtn) {
+        todoAddBtn.addEventListener('click', addTodo);
+      }
+
+      if (todoInput) {
+        todoInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            addTodo();
+          }
+        });
+      }
+
+      renderTodos();
+
+      /* Toggle Button */
+      const toggleSwitch = document.getElementById('toggleSwitch');
+      const toggleState = document.getElementById('toggleState');
+      let toggleOn = false;
+
+      function updateToggleState() {
+        if (toggleState) {
+          toggleState.innerHTML = 'Toggle is currently <strong>' + (toggleOn ? 'On' : 'Off') + '</strong>.';
+        }
+      }
+
+      if (toggleSwitch) {
+        toggleSwitch.addEventListener('click', () => {
+          toggleOn = !toggleOn;
+          toggleSwitch.classList.toggle('active', toggleOn);
+          updateToggleState();
+        });
+      }
+
+      updateToggleState();
+
+      /* Contact form */
+      const contactForm = document.getElementById('contactForm');
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          alert('Thank you for reaching out. Your message has been noted and I’ll get back to you soon.');
+          contactForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
